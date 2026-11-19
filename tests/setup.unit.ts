@@ -1,14 +1,6 @@
 import { afterEach, beforeAll, beforeEach, vi } from 'vitest'
 import { resetDb, setupTestDb } from './utils/test-db'
-import { mockGetSession, setupAuthenticatedUser } from './utils/test-unit.utils'
-
-vi.mock('@/server/auth', () => ({
-  auth: {
-    api: {
-      getSession: (...args: unknown[]) => mockGetSession(...args),
-    },
-  },
-}))
+import { setupAuthenticatedUser } from './utils/test-unit.utils'
 
 vi.mock('@tanstack/react-start/server', () => ({
   getRequestHeaders: () => new Headers(),
@@ -17,16 +9,6 @@ vi.mock('@tanstack/react-start/server', () => ({
   setCookie: vi.fn(),
   getCookie: vi.fn(),
   deleteCookie: vi.fn(),
-}))
-
-vi.mock('@/server/logger', () => ({
-  logger: {
-    child: () => ({
-      info: vi.fn(),
-      warn: vi.fn(),
-      error: vi.fn(),
-    }),
-  },
 }))
 
 vi.mock('#server/integrations/logger', () => ({
