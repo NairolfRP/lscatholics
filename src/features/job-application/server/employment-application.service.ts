@@ -25,7 +25,7 @@ import { getDistrictLabel } from '#shared/constants/districts.constants.ts'
 import type { User } from '#shared/lib/types/auth.ts'
 import { sendEmploymentApplicationAcknowledgementMail } from './employment-application-mail.service.ts'
 
-export const JOB_APPLICATION_EMBED_COLOR = 0x1e40af
+const JOB_APPLICATION_EMBED_COLOR = 0x1e40af
 
 export async function submit({
   slug,

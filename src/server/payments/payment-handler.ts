@@ -11,7 +11,7 @@ export interface PaymentHandler {
   onFailure?: (payment: PendingPayment) => Promise<void>
 }
 
-export class PaymentHandlerRegistry {
+class PaymentHandlerRegistry {
   readonly #handlers = new Map<string, PaymentHandler>()
 
   register(handler: PaymentHandler): this {

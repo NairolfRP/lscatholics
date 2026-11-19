@@ -57,7 +57,7 @@ export async function getAllUserCharactersWithFactions(
   }))
 }
 
-export async function getCharactersFactions(
+async function getCharactersFactions(
   accessToken?: string,
   options?: { forceRefresh?: boolean }
 ): Promise<{ [characterId: string]: Faction } | null> {
@@ -88,7 +88,7 @@ export async function getCharactersFactions(
   return result
 }
 
-export function remapCharacter(character: GTAWCharacter): Character {
+function remapCharacter(character: GTAWCharacter): Character {
   return {
     id: character.id,
     firstname: character.firstname,
@@ -97,7 +97,7 @@ export function remapCharacter(character: GTAWCharacter): Character {
   }
 }
 
-export function remapFaction(faction: GTAWApiFaction): Faction {
+function remapFaction(faction: GTAWApiFaction): Faction {
   return {
     id: faction.faction,
     name: faction.faction_name,

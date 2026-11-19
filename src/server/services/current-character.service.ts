@@ -8,7 +8,7 @@ import { logout, revokeAllSessions } from './auth.service'
 import { getAllUserCharacters, getAllUserCharactersWithFactions } from './character.service'
 import { resolvePermissions } from './permission.service'
 
-export const CURRENT_CHARACTER_COOKIE_NAME = 'lscatholics.current_character'
+const CURRENT_CHARACTER_COOKIE_NAME = 'lscatholics.current_character'
 
 export function getCurrentCharacter(args: {
   withFaction: true
@@ -116,7 +116,7 @@ export async function getCurrentCharacter({
   }
 }
 
-export function setCurrentCharacter(characterId: number) {
+function setCurrentCharacter(characterId: number) {
   setCookie(CURRENT_CHARACTER_COOKIE_NAME, String(characterId), {
     httpOnly: true,
     secure: env.NODE_ENV === 'production',

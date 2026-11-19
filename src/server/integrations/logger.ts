@@ -22,7 +22,7 @@ export interface ILogger {
   child: (bindings: LogContext) => ILogger
 }
 
-export class Logger implements ILogger {
+class Logger implements ILogger {
   constructor(private logger: PinoLogger = Logger.createRootLogger()) {}
 
   private static createRootLogger(): PinoLogger {

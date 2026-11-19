@@ -27,6 +27,6 @@ class GiftShopPaymentHandler implements PaymentHandler {
   }
 }
 
-export const giftShopPaymentHandler = new GiftShopPaymentHandler()
+const giftShopPaymentHandler = new GiftShopPaymentHandler()
 
 paymentHandlerRegistry.register(giftShopPaymentHandler)

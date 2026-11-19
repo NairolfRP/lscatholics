@@ -5,13 +5,13 @@ import { slugSchema } from '#shared/schemas/slug.schema.ts'
 import { HTTP_URL_PROTOCOL, MAX_MARKDOWN_CONTENT_LENGTH } from '#shared/schemas/utils.schema.ts'
 
 export const basePostInteractionSchema = z.object({ postId: z.uuidv4() })
-export const postStatusSchema = z.enum(POST_STATUS_VALUES, {
+const postStatusSchema = z.enum(POST_STATUS_VALUES, {
   error: (iss) =>
     iss.input === undefined
       ? 'Le statut est requis.'
       : `Seuls les statuts suivants sont acceptés : ${iss.values.join(', ')}`,
 })
-export const postStatusSchemaWithoutArchived = z.enum(
+const postStatusSchemaWithoutArchived = z.enum(
   POST_STATUS_VALUES.filter((v) => v !== POST_STATUS.ARCHIVED),
   {
     error: (iss) =>

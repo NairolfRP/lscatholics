@@ -25,7 +25,7 @@ import type { User } from '#shared/lib/types/auth.ts'
 
 export const PARISHIONER_EMBED_COLOR = 0x7c3aed
 
-export const PARISHIONER_ETHNIC_DISCORD_TAGS = Object.freeze({
+const PARISHIONER_ETHNIC_DISCORD_TAGS = Object.freeze({
   latino: '1254695730044604478',
   black: '1254695883665051720',
   irish: '1254696047695892500',

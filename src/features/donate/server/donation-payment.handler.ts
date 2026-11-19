@@ -37,6 +37,6 @@ class DonationPaymentHandler implements PaymentHandler {
   }
 }
 
-export const donationPaymentHandler = new DonationPaymentHandler()
+const donationPaymentHandler = new DonationPaymentHandler()
 
 paymentHandlerRegistry.register(donationPaymentHandler)

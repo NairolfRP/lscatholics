@@ -40,7 +40,7 @@ const requiredLongTextSchema = (
       error: (iss) => `Votre réponse ne doit pas dépasser ${iss.maximum} caractères.`,
     })
 
-export const clergyApplicationBaseSchema = z.object({
+const clergyApplicationBaseSchema = z.object({
   discordUsername: discordUsernameSchema,
   sanctions: z
     .url({

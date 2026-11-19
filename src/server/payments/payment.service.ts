@@ -13,10 +13,10 @@ import {
 import { paymentHandlerRegistry } from './payment-handler.ts'
 
 /** How long a created payment stays valid before being considered expired. */
-export const PENDING_PAYMENT_TTL_MINUTES = 30
+const PENDING_PAYMENT_TTL_MINUTES = 30
 
 /** Beyond this age an expired payment still stuck at "pending" is reaped. */
-export const MAX_RECONCILIATION_AGE_MS = 7 * 24 * 60 * 60 * 1_000
+const MAX_RECONCILIATION_AGE_MS = 7 * 24 * 60 * 60 * 1_000
 
 const MAX_WEBHOOK_BODY_BYTES = 16_384
 
@@ -87,7 +87,7 @@ function isValidWebhookPayload(payload: unknown): payload is ValidatedWebhookPay
   )
 }
 
-export class PaymentService {
+class PaymentService {
   async initiatePayment(options: InitiatePaymentOptions): Promise<InitiatePaymentResult> {
     const { source, amount, metadata, description } = options
 

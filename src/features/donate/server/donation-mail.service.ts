@@ -7,7 +7,7 @@ import type { MailLetterBlock } from '#server/services/mail-template.service.ts'
 import { escapeHtml, renderMailTemplate } from '#server/services/mail-template.service.ts'
 import { socials } from '#shared/constants/socials.ts'
 
-export const DONATION_CONFIRMATION_MAIL_SUBJECT =
+const DONATION_CONFIRMATION_MAIL_SUBJECT =
   'Merci pour votre don — Gracias por su donación | LS Catholics'
 
 const COAT_OF_ARMS_URL = 'https://i.imgur.com/6YJtfqY.png'

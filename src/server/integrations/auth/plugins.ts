@@ -16,7 +16,7 @@ import { ac, roles } from '#shared/integrations/auth/access-control.ts'
 /**
  * Plugin to change SameSite=Lax cookies to SameSite=None only for requests originating from FiveM NUI (CitizenFX User Agent)
  */
-export const fiveMCookiePlugin = () =>
+const fiveMCookiePlugin = () =>
   ({
     id: 'fivem-cookie',
     hooks: {

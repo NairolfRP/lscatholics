@@ -42,7 +42,7 @@ export function markReported(error: unknown): unknown {
   return error
 }
 
-export function isReported(error: unknown): boolean {
+function isReported(error: unknown): boolean {
   const target = asMarkable(error)
   return target ? target[REPORTED_MARKER] === true : false
 }
@@ -51,7 +51,7 @@ export function isReported(error: unknown): boolean {
  * Returns whether an error is genuinely unexpected and should be reported to
  * Sentry. Framework and app control-flow errors are intentionally skipped.
  */
-export function shouldReport(error: unknown): boolean {
+function shouldReport(error: unknown): boolean {
   if (isReported(error)) return false
   if (isNotFound(error) || isRedirect(error) || error instanceof Response) return false
   if (!(error instanceof Error)) return true

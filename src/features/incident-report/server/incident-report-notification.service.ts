@@ -4,7 +4,7 @@ import { formatDate } from '#/utils/date.ts'
 import { truncate } from '#/utils/string.ts'
 import { escapeDiscordMarkdown, sendWebhookMessage } from '#server/services/discord.service.ts'
 
-export const INCIDENT_REPORT_ACCENT_COLOR = 0xdc2626
+const INCIDENT_REPORT_ACCENT_COLOR = 0xdc2626
 
 // Discord counts every character rendered by the components of a message.
 // Keep a margin so the header, separators and text display always fit.

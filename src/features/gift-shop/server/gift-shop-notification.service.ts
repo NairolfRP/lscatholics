@@ -6,7 +6,7 @@ import type { DiscordEmbed } from '#server/services/discord.service.ts'
 import { escapeDiscordMarkdown, sendWebhookMessage } from '#server/services/discord.service.ts'
 import { civilTitleLabels } from '#shared/constants/civil-title.ts'
 
-export const GIFT_SHOP_EMBED_COLOR = 0x8b0000
+const GIFT_SHOP_EMBED_COLOR = 0x8b0000
 
 const EMBED_DESCRIPTION_LIMIT = 4096
 const EMBEDS_PER_MESSAGE_LIMIT = 10

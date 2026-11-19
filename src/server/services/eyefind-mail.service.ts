@@ -1,7 +1,7 @@
 import ky, { isHTTPError, isNetworkError, isTimeoutError } from 'ky'
 import { env } from '#/config/env.server.ts'
 
-export const EYEFIND_MAIL_BASE_URL = 'https://eyefind.fr/bot-api'
+const EYEFIND_MAIL_BASE_URL = 'https://eyefind.fr/bot-api'
 const REQUEST_TIMEOUT = 10_000
 
 export interface SendEyefindMailInput {

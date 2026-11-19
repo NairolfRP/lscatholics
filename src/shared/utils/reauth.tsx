@@ -9,7 +9,7 @@ export function isSessionNotFresh(error: unknown): boolean {
   return error.code === 'SESSION_NOT_FRESH' && error.status === 403
 }
 
-export async function requireFreshSession(): Promise<void> {
+async function requireFreshSession(): Promise<void> {
   const confirmed = await ConfirmDialog.call({
     title: 'Session trop ancienne',
     description:

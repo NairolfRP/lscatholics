@@ -8,7 +8,7 @@ import type { MailLetterBlock } from '#server/services/mail-template.service.ts'
 import { escapeHtml, renderMailTemplate } from '#server/services/mail-template.service.ts'
 import { socials } from '#shared/constants/socials.ts'
 
-export const CONTACT_ACKNOWLEDGEMENT_MAIL_SUBJECT = 'Votre demande de contact - LS Catholics'
+const CONTACT_ACKNOWLEDGEMENT_MAIL_SUBJECT = 'Votre demande de contact - LS Catholics'
 
 const COAT_OF_ARMS_URL = 'https://i.imgur.com/6YJtfqY.png'
 const FACE_BROWSER_URL = socials.facebrowser.href

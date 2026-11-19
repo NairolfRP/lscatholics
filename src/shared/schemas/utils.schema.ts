@@ -31,7 +31,7 @@ export const optionalShortTextSchema = (max: number) =>
     .optional()
     .transform((value) => (value ? value : undefined))
 
-export const EYEFIND_MAIL_MAX = 255
+const EYEFIND_MAIL_MAX = 255
 
 export const optionalEyefindMailSchema = z
   .string()

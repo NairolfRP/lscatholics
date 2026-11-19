@@ -9,7 +9,7 @@ import {
 } from 'lucide-react'
 import type { DashboardMenuItem } from '../types/dashboard.types'
 
-export const dashboardMenuCategories = {
+const dashboardMenuCategories = {
   content: { id: 'content', label: 'Contenu', icon: FileTextIcon },
   employment: { id: 'employment', label: 'Ressources humaines', icon: BriefcaseBusinessIcon },
   finances: { id: 'finances', label: 'Finances & Immobiliers', icon: LandmarkIcon },
