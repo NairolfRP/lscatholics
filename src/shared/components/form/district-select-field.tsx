@@ -1,6 +1,6 @@
 import type { ComponentPropsWithoutRef } from 'react'
 import { useId } from 'react'
-import { useFieldContext } from '#/shared/integrations/form/form-hook.ts'
+import { useFieldContext } from '#/shared/integrations/form/form-context.ts'
 import type { FieldComponentProps } from '#/shared/lib/types/form.ts'
 import {
   Field,

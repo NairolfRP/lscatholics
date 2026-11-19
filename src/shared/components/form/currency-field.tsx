@@ -1,7 +1,7 @@
 import type { ComponentProps, HTMLInputTypeAttribute, ReactNode } from 'react'
 import { useId } from 'react'
 import { NumericFormat } from 'react-number-format'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps } from '#/shared/lib/types/form'
 import {
   InputGroup,

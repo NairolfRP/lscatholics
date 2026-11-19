@@ -16,7 +16,7 @@ import {
   SelectValue,
 } from '#/shared/components/ui/select'
 import { useIsMobile } from '#/shared/hooks/use-mobile'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps, SelectValues } from '#/shared/lib/types/form'
 
 type SelectFieldProps<TValue extends string | null | undefined = string | null | undefined> =

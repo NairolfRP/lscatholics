@@ -15,7 +15,7 @@ import {
   MultiSelectTrigger,
   MultiSelectValue,
 } from '#/shared/components/ui/multi-select'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps, SelectValues } from '#/shared/lib/types/form'
 
 type MutliSelectProps = FieldComponentProps<

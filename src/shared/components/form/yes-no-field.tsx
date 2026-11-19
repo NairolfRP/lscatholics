@@ -10,7 +10,7 @@ import {
   FieldTitle,
 } from '#shared/components/ui/field.tsx'
 import { RadioGroup, RadioGroupItem } from '#shared/components/ui/radio-group.tsx'
-import { useFieldContext } from '#shared/integrations/form/form-hook.ts'
+import { useFieldContext } from '#shared/integrations/form/form-context.ts'
 
 export const YES_NO_OPTIONS = [
   { value: 'yes', label: 'Oui' },

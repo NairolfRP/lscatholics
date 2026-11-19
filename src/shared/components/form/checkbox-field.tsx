@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useId } from 'react'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps } from '#/shared/lib/types/form'
 import { Checkbox } from '#shared/components/ui/checkbox.tsx'
 import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '../ui/field'

@@ -9,7 +9,7 @@ import {
 } from '#shared/components/ui/input-group.tsx'
 import { MarkdownTextarea } from '#shared/components/ui/markdown-textarea.tsx'
 import type { Textarea } from '#shared/components/ui/textarea.tsx'
-import { useFieldContext } from '#shared/integrations/form/form-hook.ts'
+import { useFieldContext } from '#shared/integrations/form/form-context.ts'
 import type { FieldComponentProps } from '#shared/lib/types/form.ts'
 
 type TextareaFieldProps = FieldComponentProps<

@@ -9,7 +9,7 @@ import {
   FieldSet,
 } from '#shared/components/ui/field.tsx'
 import { RadioGroup, RadioGroupItem } from '#shared/components/ui/radio-group.tsx'
-import { useFieldContext } from '#shared/integrations/form/form-hook.ts'
+import { useFieldContext } from '#shared/integrations/form/form-context.ts'
 
 export function RadioField({
   label,

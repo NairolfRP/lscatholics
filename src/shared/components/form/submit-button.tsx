@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactNode } from 'react'
 import type { AnyFormApi } from '@tanstack/react-form'
-import { useFormContext } from '#/shared/integrations/form/form-hook'
+import { useFormContext } from '#/shared/integrations/form/form-context'
 import { Button } from '../ui/button'
 import { Spinner } from '../ui/spinner'
 

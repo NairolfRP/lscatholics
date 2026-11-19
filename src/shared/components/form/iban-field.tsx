@@ -9,7 +9,7 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '#shared/components/ui/input-group.tsx'
-import { useFieldContext } from '#shared/integrations/form/form-hook.ts'
+import { useFieldContext } from '#shared/integrations/form/form-context.ts'
 import type { FieldComponentProps } from '#shared/lib/types/form.ts'
 
 type IbanFieldProps = FieldComponentProps<

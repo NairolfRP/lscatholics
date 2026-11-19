@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { useId } from 'react'
 import { AtSignIcon } from 'lucide-react'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps } from '#/shared/lib/types/form'
 import { InputGroup, InputGroupAddon, InputGroupInput } from '#shared/components/ui/input-group.tsx'
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field'

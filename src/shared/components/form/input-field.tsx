@@ -1,7 +1,7 @@
 import type { HTMLInputTypeAttribute, ReactNode } from 'react'
 import { useId } from 'react'
 import { Input } from '#/shared/components/ui/input'
-import { useFieldContext } from '#/shared/integrations/form/form-hook'
+import { useFieldContext } from '#/shared/integrations/form/form-context'
 import type { FieldComponentProps } from '#/shared/lib/types/form'
 import { Field, FieldDescription, FieldError, FieldLabel } from '../ui/field'
 
