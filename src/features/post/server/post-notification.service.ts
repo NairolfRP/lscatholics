@@ -138,7 +138,7 @@ function buildPostComponents(data: {
         components: [
           {
             type: ComponentType.TextDisplay,
-            content: `# [${escapeDiscordMarkdown(data.title)}](${postUrl})`,
+            content: `## [${escapeDiscordMarkdown(data.title)}](${postUrl})`,
           },
         ],
         accessory: {
