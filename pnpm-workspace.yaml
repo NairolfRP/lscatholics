@@ -18,6 +18,7 @@ minimumReleaseAgeExclude:
   - 'typescript'
   - 'react'
   - 'react-dom'
+  - playwright-core@1.65.2
 allowBuilds:
   '@sentry/cli': true
   esbuild: true
