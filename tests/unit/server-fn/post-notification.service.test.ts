@@ -86,7 +86,7 @@ function expectedPostComponents({
           components: [
             {
               type: ComponentType.TextDisplay,
-              content: `# [${title}](https://app.example.com/post/${slug})`,
+              content: `## [${title}](https://app.example.com/post/${slug})`,
             },
           ],
           accessory: {
