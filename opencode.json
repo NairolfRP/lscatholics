@@ -36,7 +36,11 @@
             },
             "turso": {
                 "type": "remote",
-                "url": "https://mcp.turso.ai/mcp"
+                "url": "https://mcp.turso.ai/mcp",
+                "oauth": {
+                    "callback_port": 19876,
+                    "redirect_uri": "http://127.0.0.1:19876/callback"
+                }
             },
             "sentry": {
                 "type": "remote",
