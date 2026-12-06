@@ -112,7 +112,7 @@ export async function getCurrentCharacter({
     }
 
     logger.error({ err: error }, 'Error fetching current character')
-    return null
+    throw error
   }
 }
 
