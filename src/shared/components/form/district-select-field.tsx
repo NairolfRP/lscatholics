@@ -49,7 +49,7 @@ export function DistrictSelectField({
   descriptionPos = 'before',
   selectTriggerProps,
   required,
-  nullable,
+  nullable = false,
   ...props
 }: DistrictSelectFieldProps) {
   const generatedId = useId()
@@ -90,11 +90,9 @@ export function DistrictSelectField({
           }}
           required={required}
         >
-          {nullable ? (
-            <NativeSelectOption value="">
-              {placeholder ?? 'Sélectionnez un district'}
-            </NativeSelectOption>
-          ) : null}
+          <NativeSelectOption value="">
+            {placeholder ?? 'Sélectionnez un district'}
+          </NativeSelectOption>
           {DISTRICT_GROUPS.map((group) => (
             <NativeSelectOptGroup key={group.label} label={group.label}>
               {group.options.map((option) => (
