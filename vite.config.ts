@@ -92,7 +92,6 @@ const config = defineConfig(({ mode }) => {
               authToken: env.SENTRY_AUTH_TOKEN,
               autoInstrumentMiddleware: false,
               telemetry: false,
-              tunnelRoute: true,
             }),
           ]
         : []),

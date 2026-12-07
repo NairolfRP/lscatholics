@@ -8,6 +8,7 @@ if (dsn) {
   Sentry.init({
     dsn,
     environment: __SENTRY_ENVIRONMENT__,
+    tunnel: true,
     dataCollection,
     beforeSendLog,
     tracesSampleRate: 0,

@@ -12,6 +12,7 @@ if (dsn) {
     dataCollection,
     beforeSendLog,
     integrations: [
+      Sentry.serveTunnelIntegration(),
       Sentry.pinoIntegration({
         log: { levels: ['info', 'warn', 'error'] },
       }),
