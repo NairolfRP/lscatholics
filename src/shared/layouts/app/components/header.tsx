@@ -1,5 +1,6 @@
-import { useState } from 'react'
 import type { Dispatch, SetStateAction } from 'react'
+import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { LogInIcon, MenuIcon, XIcon } from 'lucide-react'
 import { Logo } from '#/shared/components/logo'
@@ -93,6 +94,7 @@ export function Header({
 }
 
 function Account() {
+  const queryClient = useQueryClient()
   const [loading, setLoading] = useState(false)
   const { data: session, isPending, error } = authClient.useSession()
 
@@ -114,6 +116,7 @@ function Account() {
       disabled={loading}
       onClick={() => {
         setLoading(true)
+        queryClient.removeQueries({ queryKey: ['game-context'] })
         void authClient.signIn.social(
           {
             provider: 'gtaw',

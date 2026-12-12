@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { LogInIcon, ShieldCheckIcon } from 'lucide-react'
 import { getSessionFn } from '#/server-fn/auth.functions'
@@ -41,6 +42,7 @@ export const Route = createFileRoute('/_app/sign-in')({
 })
 
 function SignInPage() {
+  const queryClient = useQueryClient()
   const [loading, setLoading] = useState(false)
   const { redirectTo } = Route.useSearch()
 
@@ -63,6 +65,7 @@ function SignInPage() {
             disabled={loading}
             onClick={() => {
               setLoading(true)
+              queryClient.removeQueries({ queryKey: ['game-context'] })
               void authClient.signIn.social(
                 {
                   provider: 'gtaw',

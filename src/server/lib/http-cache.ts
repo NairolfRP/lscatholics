@@ -1,4 +1,4 @@
-import { setResponseHeader } from '@tanstack/react-start/server'
+import { getRequestHeader, setResponseHeader } from '@tanstack/react-start/server'
 
 export interface PublicCacheOptions {
   /** Browser cache max-age in seconds. */
@@ -14,6 +14,12 @@ export interface PublicCacheOptions {
  * Safe only for responses that do not depend on the visitor's identity.
  */
 export function setPublicCache(options: PublicCacheOptions): void {
+  const cookie = getRequestHeader('cookie') ?? ''
+  if (cookie.includes('session_token')) {
+    setPrivateNoStore()
+    return
+  }
+
   const { maxAge, sMaxAge, staleWhileRevalidate } = options
   const parts = [
     'public',

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, useRouter } from '@tanstack/react-router'
 import {
   ArrowRightLeftIcon,
@@ -18,8 +19,9 @@ import {
   DropdownMenuTrigger,
 } from '#/shared/components/ui/dropdown-menu'
 import { toast } from '#/shared/components/ui/toast'
-import SwitchCharacterDialog from '#shared/components/character-switch/dialog.tsx'
-import { useGameContext } from '#shared/hooks/use-game-context.ts'
+import SwitchCharacterDialog from '#shared/components/character-switch/dialog'
+import { Skeleton } from '#shared/components/ui/skeleton'
+import { useGameContext } from '#shared/hooks/use-game-context'
 import { authClient } from '../integrations/auth/auth-client'
 
 type UserMenuProps = {
@@ -28,8 +30,10 @@ type UserMenuProps = {
 
 // oxlint-disable-next-line oxc/only-used-in-recursion
 export default function UserMenu({ username }: UserMenuProps) {
-  const { currentCharacter, canAccessDashboard } = useGameContext()
+  const { currentCharacter, canAccessDashboard, isLoading } = useGameContext()
   const [isSwitchOpen, setIsSwitchOpen] = useState(false)
+
+  if (isLoading) return <Skeleton className="h-8 w-36" />
 
   const characterFullName = currentCharacter
     ? `${currentCharacter.firstname} ${currentCharacter.lastname}`
@@ -81,6 +85,7 @@ UserMenu.Content = function Content({
   canAccessDashboard,
   onOpenSwitch,
 }: UserMenuContentProps) {
+  const queryClient = useQueryClient()
   const router = useRouter()
 
   return (
@@ -119,6 +124,7 @@ UserMenu.Content = function Content({
             await authClient.signOut({
               fetchOptions: {
                 onSuccess: async () => {
+                  queryClient.removeQueries({ queryKey: ['game-context'] })
                   await router.invalidate()
                   toast.success('Vous vous êtes déconnecté. A bientôt !')
                 },

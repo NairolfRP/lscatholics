@@ -1,5 +1,6 @@
 import type { ComponentProps, PropsWithChildren, ReactNode } from 'react'
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { LogInIcon, ShieldCheckIcon } from 'lucide-react'
 import { Button } from '#shared/components/ui/button.tsx'
 import {
@@ -51,6 +52,7 @@ export function RequireAuth({
 }
 
 function SignInButton() {
+  const queryClient = useQueryClient()
   const [loading, setLoading] = useState(false)
 
   return (
@@ -60,6 +62,7 @@ function SignInButton() {
       disabled={loading}
       onClick={() => {
         setLoading(true)
+        queryClient.removeQueries({ queryKey: ['game-context'] })
         void authClient.signIn.social(
           {
             provider: 'gtaw',

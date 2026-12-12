@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { useRouteContext, useRouter } from '@tanstack/react-router'
 import { Trash, TriangleAlert } from 'lucide-react'
 import { deleteUserFn } from '#/features/user/server-fn/user.functions'
@@ -57,6 +58,7 @@ export function UserDangerZone() {
 }
 
 function DeleteUserConfirmation({ closeDialog }: { closeDialog: () => void }) {
+  const queryClient = useQueryClient()
   const { withFreshSession } = useReauth('/account/settings')
   const { user } = useRouteContext({ from: '/_app/account/settings' })
   const router = useRouter()
@@ -89,6 +91,7 @@ function DeleteUserConfirmation({ closeDialog }: { closeDialog: () => void }) {
         }
 
         await authClient.signOut()
+        queryClient.removeQueries({ queryKey: ['game-context'] })
         void router.invalidate()
         toast.info('Votre compte a été supprimé. Dieu vous bénisse !')
       })

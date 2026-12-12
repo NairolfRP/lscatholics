@@ -198,6 +198,7 @@ type SessionCardProps = {
 }
 
 function SessionCard({ session, isCurrent, isPending, onRevoke }: SessionCardProps) {
+  const queryClient = useQueryClient()
   const router = useRouter()
   const parsed = parseUserAgent(session.userAgent)
   const DeviceIcon =
@@ -260,6 +261,7 @@ function SessionCard({ session, isCurrent, isPending, onRevoke }: SessionCardPro
                   if (error) {
                     return { error: true, message: 'Une erreur est survenue' }
                   }
+                  queryClient.removeQueries({ queryKey: ['game-context'] })
                   void router.invalidate()
                   return { error: false }
                 }

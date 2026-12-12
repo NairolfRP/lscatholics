@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { useQueryClient } from '@tanstack/react-query'
 import { Link, useRouteContext, useRouterState } from '@tanstack/react-router'
 import {
   ArrowBigLeftIcon,
@@ -231,6 +232,7 @@ function DashboardSidebarFooter({
   username: string
   isMobile: boolean
 }) {
+  const queryClient = useQueryClient()
   const context = useRouteContext({ from: '/dashboard' })
   const [isSwitchCharacterOpen, setSwitchCharacterOpen] = useState<boolean>(false)
 
@@ -313,6 +315,11 @@ function DashboardSidebarFooter({
                     onClick={async () => {
                       await authClient.signOut({
                         callbackURL: '/',
+                        fetchOptions: {
+                          onSuccess: () => {
+                            queryClient.removeQueries({ queryKey: ['game-context'] })
+                          },
+                        },
                       })
                     }}
                     variant="destructive"
