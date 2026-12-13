@@ -69,6 +69,7 @@ const config = defineConfig(({ mode }) => {
               formats: ['image/avif', 'image/webp'],
               minimumCacheTTL: 60,
             },
+            bypassToken: process.env.VERCEL_BYPASS_TOKEN,
           },
         },
       }),
