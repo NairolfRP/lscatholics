@@ -1,5 +1,6 @@
 import { notFound } from '@tanstack/react-router'
 import { setResponseStatus } from '@tanstack/react-start/server'
+import { invalidateByTag } from '@vercel/functions'
 import { z } from 'zod'
 import {
   createChurchEventSchema,
@@ -133,7 +134,7 @@ export async function deleteChurchEvent({
   const churchEvent = await churchEventRepository.getChurchEvent({
     id: churchEventId,
     includeEndedEvent: true,
-    columns: { id: true },
+    columns: { id: true, slug: true },
   })
 
   if (!churchEvent) {
@@ -143,6 +144,9 @@ export async function deleteChurchEvent({
 
   try {
     await churchEventRepository.deleteChurchEvent({ id: churchEvent.id })
+
+    await invalidateByTag(`church-event-${churchEvent.slug}`)
+
     return { success: true }
   } catch (err) {
     logger.error(
@@ -206,6 +210,8 @@ export async function updateChurchEvent({ data, user }: { data: unknown; user: U
       { id: churchEventId },
       { ...validatedData, slug, maxParticipants }
     )
+
+    await invalidateByTag(`church-event-${slug}`)
 
     return { success: true }
   } catch (err) {

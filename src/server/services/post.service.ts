@@ -1,5 +1,6 @@
 import { notFound } from '@tanstack/react-router'
 import { setResponseStatus } from '@tanstack/react-start/server'
+import { invalidateByTag } from '@vercel/functions'
 import { z } from 'zod'
 import { createPostSchema, editPostSchema } from '#/features/post/schemas/post.schema'
 import {
@@ -145,7 +146,7 @@ export async function deletePost({ postId, user }: { postId: string; user: User 
   const post = await postRepository.getPost({
     id: postId,
     status: null,
-    columns: { id: true, authorId: true },
+    columns: { id: true, slug: true, authorId: true },
   })
 
   if (!post) {
@@ -160,6 +161,9 @@ export async function deletePost({ postId, user }: { postId: string; user: User 
 
   try {
     await postRepository.deletePost({ id: post.id })
+
+    await invalidateByTag(`post-${post.slug}`)
+
     return { success: true }
   } catch (err) {
     logger.error(
@@ -281,14 +285,27 @@ export async function updatePost({ data, user }: { data: unknown; user: User }) 
     await postRepository.update({ id: postId }, { ...postValues, slug, excerpt, publishedAt })
 
     if (post.discordMessageId && validatedData.status === POST_STATUS.PUBLISHED) {
-      await editPostNotification({
-        messageId: post.discordMessageId,
-        title: validatedData.title,
-        slug,
-        excerpt,
-        bannerImg: validatedData.coverImageUrl,
-        publishedAt,
-      })
+      const [cacheResult, discordResult] = await Promise.allSettled([
+        invalidateByTag(`post-${slug}`),
+        editPostNotification({
+          messageId: post.discordMessageId,
+          title: validatedData.title,
+          slug,
+          excerpt,
+          bannerImg: validatedData.coverImageUrl,
+          publishedAt,
+        }),
+      ])
+
+      if (discordResult.status === 'rejected' || cacheResult.status === 'rejected') {
+        if (discordResult.status === 'rejected') {
+          logger.error({ reason: discordResult.reason }, 'Discord notification edit failed:')
+        } else if (cacheResult.status === 'rejected') {
+          throw cacheResult.reason
+        }
+      }
+    } else {
+      await invalidateByTag(`post-${slug}`)
     }
 
     return { success: true }

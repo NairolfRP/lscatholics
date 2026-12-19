@@ -23,6 +23,10 @@ export const Route = createFileRoute('/_app/account')({
   loader: ({ context }) => {
     return { user: context.user }
   },
+  headers: () => ({
+    'Cache-Control': 'private, no-store',
+  }),
+  staleTime: 30_000,
   ssr: 'data-only',
   head: () => ({
     meta: pageMetadata('Paramètres'),

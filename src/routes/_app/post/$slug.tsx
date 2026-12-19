@@ -11,6 +11,11 @@ export const Route = createFileRoute('/_app/post/$slug')({
   loader: ({ context: { queryClient }, params }) => {
     return queryClient.query({ ...postQueryOptions(params.slug), staleTime: 'static' })
   },
+  headers: ({ params }) => ({
+    'Cache-Control': 'public, max-age=3600, stale-while-revalidate=604800',
+    'Vercel-Cache-Tag': `post-${params.slug}`,
+  }),
+  staleTime: 5 * 60_000,
   head: ({ loaderData }) => {
     if (!loaderData) return {}
 

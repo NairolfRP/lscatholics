@@ -29,6 +29,9 @@ export const Route = createFileRoute('/dashboard')({
   },
   pendingMs: 500,
   pendingComponent: DashboardPendingComponent,
+  headers: () => ({
+    'Cache-Control': 'private, no-store',
+  }),
   staleTime: 30_000,
   component: RouteComponent,
   notFoundComponent: DefaultNotFound,

@@ -22,6 +22,11 @@ export const Route = createFileRoute('/_app/event/$slug')({
       now: new Date().toISOString(),
     }
   },
+  headers: ({ params }) => ({
+    'Cache-Control': 'public, max-age=3600, stale-while-revalidate=604800',
+    'Vercel-Cache-Tag': `church-event-${params.slug}`,
+  }),
+  staleTime: 5 * 60_000,
   head: ({ loaderData }) => ({
     meta: loaderData
       ? pageMetadata(loaderData.title, {

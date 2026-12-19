@@ -1,4 +1,4 @@
-import { createFileRoute, redirect } from '@tanstack/react-router'
+import { createFileRoute, redirect, useRouter } from '@tanstack/react-router'
 import { DashboardChurchEventForm } from '#/features/church-event/components/dashboard-church-event-form.tsx'
 import type { EditChurchEventFormInput } from '#/features/church-event/schemas/church-event.schema.ts'
 import { editChurchEventSchema } from '#/features/church-event/schemas/church-event.schema.ts'
@@ -28,6 +28,7 @@ export const Route = createFileRoute('/dashboard/events/edit/$id')({
 })
 
 function RouteComponent() {
+  const router = useRouter()
   const navigate = Route.useNavigate()
   const { churchEvent } = Route.useLoaderData()
 
@@ -64,6 +65,7 @@ function RouteComponent() {
         }
 
         toast.success('Événement mis à jour !')
+        await router.invalidate()
         void navigate({ to: '/dashboard/events/show/$id', params: { id: churchEvent.id } })
       } catch {
         toast.error('Une erreur est survenue.')
