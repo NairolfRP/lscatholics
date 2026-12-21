@@ -1,12 +1,7 @@
 {
-  "extends": "@adonisjs/tsconfig/tsconfig.app.json",
+  "extends": "@vue/tsconfig/tsconfig.dom.json",
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
   "compilerOptions": {
-    "rootDir": "./",
-    "jsx": "react",
-    "outDir": "./build",
-    "paths": {
-      "@/*": ["./inertia/*"]
-    }
-  },
-  "references": [{ "path": "./tsconfig.inertia.json" }]
+    "noEmit": true
+  }
 }
